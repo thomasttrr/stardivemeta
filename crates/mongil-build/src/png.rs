@@ -145,7 +145,9 @@ pub fn run(data_dir: &Path, out_dir: &Path) -> ExitCode {
             for id in &ids {
                 let c = by_id[id.as_str()];
                 let target = display_band(band, c.score);
-                let chip = ChipView { name: c.name.clone() };
+                let chip = ChipView {
+                    name: c.name.clone(),
+                };
                 match grouped.iter_mut().find(|(b, _)| *b == target) {
                     Some((_, chips)) => chips.push(chip),
                     None => grouped.push((target, vec![chip])),

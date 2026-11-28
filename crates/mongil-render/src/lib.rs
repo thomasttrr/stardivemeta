@@ -259,7 +259,6 @@ fn sf_tier_colors(tier: &str) -> (&'static str, &'static str) {
     }
 }
 
-
 /// The site's four-point sparkle path (24×24 viewBox), drawn at
 /// (x, y) with the given scale and fill.
 fn sparkle_svg(x: f64, y: f64, scale: f64, fill: &str, opacity: f64) -> String {
