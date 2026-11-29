@@ -66,7 +66,12 @@ const current = (href: string) =>
     <meta property="og:type" content="website" />
     {!noindex && <meta property="og:url" content={canonical} />}
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="StarDiveMeta — MONGIL: STAR DIVE tier list" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content="StarDiveMeta — MONGIL: STAR DIVE tier list" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
