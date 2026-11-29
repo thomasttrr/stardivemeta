@@ -1,0 +1,6 @@
+# Files that tools regenerate with LF endings (ts-rs writes the contract
+# types during `cargo test`; proptest writes its regression seeds). Pin
+# them to LF so a Windows checkout with core.autocrlf=true does not show
+# them as modified after every test run.
+site/src/types/contract/*.ts text eol=lf
+*.proptest-regressions text eol=lf
