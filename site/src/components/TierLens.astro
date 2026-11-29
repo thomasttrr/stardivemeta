@@ -3,6 +3,7 @@
 // letter (S crowned with an arc of five sparkles; mode-split and
 // unranked spelled out), a sparkle rule, and the character count.
 import Sparkle from './Sparkle.astro';
+import { characterCount } from '../lib/count';
 
 interface Props {
   tier: string;
@@ -31,5 +32,5 @@ const SPARK = 'M12 0C12.7 7.6 16.4 11.3 24 12 16.4 12.7 12.7 16.4 12 24 11.3 16.
   }
   <span class="lens" aria-hidden="true">{tier === 'MODE_SPLIT' ? 'Mode-split' : tier === 'UNRANKED' ? 'Unranked' : tier}</span>
   <span class="star-rule" aria-hidden="true"><Sparkle /></span>
-  <span class="rack-count">{count} {count === 1 ? 'character' : 'characters'}</span>
+  <span class="rack-count">{characterCount(count)}</span>
 </div>
