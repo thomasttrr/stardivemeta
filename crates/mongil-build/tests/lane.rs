@@ -4,7 +4,7 @@
 
 mod common;
 
-use common::{git, git_init_repo, run_bin, temp_dir, write_dataset_vec, write_files};
+use common::{copy_dir_all, git, git_init_repo, run_bin, temp_dir, write_dataset_vec, write_files};
 use std::path::{Path, PathBuf};
 
 /// A repo whose `data/` holds the given dataset files, committed.
@@ -255,15 +255,7 @@ fn lane_mass_change_needs_tom() {
     let repo = temp_dir("lane-mass");
     git_init_repo(&repo);
     // Place the dataset at data/ inside the repo.
-    let out = std::process::Command::new("cp")
-        .args([
-            "-r",
-            data_dir.to_str().unwrap(),
-            repo.join("data").to_str().unwrap(),
-        ])
-        .output()
-        .unwrap();
-    assert!(out.status.success());
+    copy_dir_all(&data_dir, &repo.join("data"));
     let snap = run_bin(
         &[
             "snapshot",
