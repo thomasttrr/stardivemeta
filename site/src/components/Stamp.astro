@@ -1,12 +1,15 @@
 ---
 // The small "last checked / method / version" line (plan §B.5).
+// `checkedAt` (an ISO time) lets scripts/freshness.ts add a note under
+// it when the check is more than three days old at view time.
 interface Props {
   text: string;
+  checkedAt?: string | null;
 }
-const { text } = Astro.props;
+const { text, checkedAt } = Astro.props;
 ---
 
-<p class="stamp">{text}</p>
+<p class="stamp" data-checked-at={checkedAt ?? undefined}>{text}</p>
 
 <style>
   .stamp {
