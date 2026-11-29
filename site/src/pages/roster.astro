@@ -1,0 +1,227 @@
+---
+// My roster (docs/V1.1-CANDIDATES.md item 7). Tap the characters you
+// own; the three level boards below then show only those. The boards
+// are the same emitted boards as the home page (same order, same
+// labels, same evidence dialogs): the page ranks nothing, it only hides
+// the characters you don't own. The roster is kept in this browser
+// (localStorage sdm.roster, src/lib/roster.ts) and never leaves it.
+// Without JS there is no roster to read, so the picker and boards stay
+// hidden and the noscript line says why.
+import Base from '../layouts/Base.astro';
+import TierBoard from '../components/TierBoard.astro';
+import LevelToggle from '../components/LevelToggle.astro';
+import Legend from '../components/Legend.astro';
+import Stamp from '../components/Stamp.astro';
+import Medallion from '../components/Medallion.astro';
+import EvidenceDialogs from '../components/EvidenceDialogs.astro';
+import { LEVELS, data, stampChecked } from '../lib/data';
+
+const byName = [...data.characters].sort((a, b) => a.name.localeCompare(b.name, 'en'));
+const total = byName.length;
+const stamp = `Lists last checked ${stampChecked()} · v${data.method.version} · Game version ${data.game_version}`;
+---
+
+<Base
+  title="My Roster – MONGIL: STAR DIVE Tier List – StarDiveMeta"
+  description="Tap the MONGIL: STAR DIVE characters you own and see where each one lands on the combined tier list. Saved in your browser only."
+  path="/roster/"
+>
+  <header class="roster-head">
+    <h1 class="page-title">My roster</h1>
+    <p class="built">
+      Tap the characters you own to see where they land on the tier list.
+      Your picks are saved in this browser only.
+    </p>
+  </header>
+  <noscript>
+    <p class="empty" data-panel>
+      My roster keeps your picks in this browser, so it needs JavaScript.
+      The <a href="/">full tier list</a> works without it.
+    </p>
+  </noscript>
+
+  <div class="roster-app" data-roster-app>
+    <details class="picker" data-roster-picker open>
+      <summary>
+        Your characters <span class="pick-count" data-roster-count>0 of {total}</span>
+      </summary>
+      <ul class="pick-grid">
+        {
+          byName.map((c) => (
+            <li>
+              <button type="button" class="pick" data-roster-toggle={c.id} aria-pressed="false">
+                <Medallion id={c.id} name={c.name} />
+                <span class="pick-name">{c.name}</span>
+              </button>
+            </li>
+          ))
+        }
+      </ul>
+    </details>
+
+    <section class="mine" aria-labelledby="mine-title">
+      <h2 id="mine-title" class="mine-title">Your tier list</h2>
+      <p class="empty mine-empty" data-panel>
+        Tap the characters you own above to see them here, tier by tier.
+      </p>
+      <div class="mine-board">
+        <LevelToggle />
+        {
+          LEVELS.map((lv) => (
+            <div class={`lvl lvl-${lv}`} data-roster-board>
+              <TierBoard board={data.boards[lv]} level={lv} />
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <Legend />
+    <Stamp text={stamp} />
+  </div>
+
+  <EvidenceDialogs />
+
+  <script>
+    import '../scripts/roster.ts';
+  </script>
+</Base>
+
+<style>
+  /* A board page: centred like the home hero, so the title sits over
+     the centred picker and tiers below it. */
+  .roster-head {
+    text-align: center;
+  }
+  .roster-head .built {
+    margin-inline: auto;
+  }
+
+  /* No JS, no roster: the noscript note stands in for the page. */
+  .roster-app {
+    display: none;
+  }
+  :global(html.js) .roster-app {
+    display: block;
+  }
+
+  /* The picker: every character as a medallion toggle. Not owned is
+     greyed out, as in the game's own collection screens; owned lights
+     up with the lavender ring and a starlight sparkle on its rim. */
+  .picker {
+    margin-top: 22px;
+  }
+  .picker summary {
+    display: flex;
+    width: fit-content;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    margin: 0 auto;
+    padding: 0 20px;
+    border-radius: var(--radius-pill);
+    background: var(--chip-fill);
+    border: 1px solid var(--chip-rim);
+    font-weight: var(--weight-bold);
+    cursor: pointer;
+  }
+  .picker summary:hover {
+    background: var(--chip-fill-hover);
+  }
+  .pick-count {
+    color: var(--sub);
+    font-weight: var(--weight-semibold);
+    font-size: var(--text-body-sm);
+    font-variant-numeric: tabular-nums;
+  }
+  .pick-grid {
+    --med: var(--med-rest);
+    --chip-w: var(--chip-w-rest);
+    list-style: none;
+    margin: 18px 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px 10px;
+  }
+  .pick {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+    width: var(--chip-w);
+    padding: 7px 0 0;
+    border: 0;
+    border-radius: var(--radius-md);
+    background: none;
+    color: var(--sub);
+    font: inherit;
+    font-size: var(--text-card-name-sm);
+    font-weight: var(--weight-semibold);
+    line-height: var(--leading-card);
+    cursor: pointer;
+  }
+  .pick :global(.med) {
+    filter: grayscale(0.85) brightness(0.55);
+    transition:
+      filter var(--duration-fast),
+      transform var(--duration-base) var(--ease-spring),
+      box-shadow var(--duration-fast);
+  }
+  .pick:hover :global(.med) {
+    transform: translateY(-3px);
+  }
+  .pick:active :global(.med) {
+    transform: scale(0.95);
+  }
+  .pick[aria-pressed='true'] {
+    color: var(--text);
+  }
+  .pick[aria-pressed='true'] :global(.med) {
+    filter: none;
+    box-shadow:
+      0 0 0 3px var(--violet-ring),
+      0 0 0 6px var(--night-1),
+      0 0 0 7px var(--lavender),
+      0 0 24px var(--glow);
+  }
+  .pick[aria-pressed='true']::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: calc(50% + var(--med) / 2 - 7px);
+    width: 14px;
+    height: 14px;
+    background: var(--starlight);
+    clip-path: polygon(50% 0, 63% 37%, 100% 50%, 63% 63%, 50% 100%, 37% 63%, 0 50%, 37% 37%);
+    filter: drop-shadow(0 0 4px var(--glow));
+    pointer-events: none;
+  }
+  .pick-name {
+    max-width: 100%;
+    min-height: calc(var(--leading-card) * 2em);
+    overflow-wrap: anywhere;
+  }
+
+  /* Your tier list: the emitted boards, owned characters only. */
+  .mine-title {
+    margin: var(--space-section) 0 0;
+    text-align: center;
+  }
+  .mine :global(.chip:not(.owned)),
+  .mine :global(.rack:not(.has-owned)) {
+    display: none;
+  }
+  .mine-empty {
+    display: none;
+    text-align: center;
+  }
+  .roster-empty .mine-empty {
+    display: block;
+  }
+  .roster-empty .mine-board {
+    display: none;
+  }
+</style>
