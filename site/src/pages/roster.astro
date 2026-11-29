@@ -14,7 +14,7 @@ import Legend from '../components/Legend.astro';
 import Stamp from '../components/Stamp.astro';
 import Medallion from '../components/Medallion.astro';
 import EvidenceDialogs from '../components/EvidenceDialogs.astro';
-import { LEVELS, data, stampChecked } from '../lib/data';
+import { LEVELS, data, meta, stampChecked } from '../lib/data';
 
 const byName = [...data.characters].sort((a, b) => a.name.localeCompare(b.name, 'en'));
 const total = byName.length;
@@ -77,7 +77,7 @@ const stamp = `Lists last checked ${stampChecked()} Â· v${data.method.version} Â
     </section>
 
     <Legend />
-    <Stamp text={stamp} />
+    <Stamp text={stamp} checkedAt={meta.sources_checked_at} />
   </div>
 
   <EvidenceDialogs />

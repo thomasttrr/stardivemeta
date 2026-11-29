@@ -648,3 +648,18 @@ main:focus {
     animation-iteration-count: 1 !important;
   }
 }
+
+/* Stale-data note (scripts/freshness.ts): added under a "last checked"
+   line once that check is more than three days old at view time. The
+   dossier's rose callout, so it reads as a caution, not an error. */
+.stale-note {
+  width: fit-content;
+  max-width: 100%;
+  margin: 8px 0 0;
+  padding: 8px 14px;
+  border-radius: var(--radius-md);
+  background: var(--callout-fill);
+  border: 1px solid var(--callout-rim);
+  color: var(--text);
+  font-size: var(--text-note);
+}

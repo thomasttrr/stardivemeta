@@ -32,8 +32,8 @@ const expiredRecent = expired.filter((entry) => {
   <h1 class="page-title">MONGIL: STAR DIVE codes</h1>
   {
     checked && (
-      <p class="stamp">
-        Last checked {stampFrom(checked)}. We check every day.
+      <p class="stamp" data-checked-at={checked} data-checked-what="codes">
+        Last checked {stampFrom(checked)}. <span data-fresh-only>We check every day.</span>
       </p>
     )
   }

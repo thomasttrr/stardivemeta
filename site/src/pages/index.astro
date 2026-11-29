@@ -8,7 +8,7 @@ import Legend from '../components/Legend.astro';
 import Stamp from '../components/Stamp.astro';
 import Sparkle from '../components/Sparkle.astro';
 import EvidenceDialogs from '../components/EvidenceDialogs.astro';
-import { LEVELS, data, stampChecked, titleMonth } from '../lib/data';
+import { LEVELS, data, meta, stampChecked, titleMonth } from '../lib/data';
 
 const stamp = `Lists last checked ${stampChecked()} · v${data.method.version} · Game version ${data.game_version}`;
 ---
@@ -81,7 +81,7 @@ const stamp = `Lists last checked ${stampChecked()} · v${data.method.version} �
   </script>
 
   <Legend />
-  <Stamp text={stamp} />
+  <Stamp text={stamp} checkedAt={meta.sources_checked_at} />
 
   <ul class="pill-links">
     <li><a class="pill-link" href="/table/">See the full table</a></li>
