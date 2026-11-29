@@ -3,7 +3,8 @@
 # (`mongil-build validate` + gate G9 snapshot immutability). The
 # `site` job (plan T3.10) builds the whole site and runs the dist
 # checks; the `preview` job deploys each PR to its own Cloudflare
-# Pages branch and posts the URL.
+# Pages branch and posts the URL. The site job also type-checks the
+# site and runs its unit tests (site/tests).
 name: CI
 
 on:
@@ -123,6 +124,12 @@ jobs:
           corepack enable
           pnpm install --frozen-lockfile
           pnpm build
+      - name: Type-check the site (astro check)
+        working-directory: site
+        run: pnpm check
+      - name: Site unit tests (node:test — roster, stale note, counts)
+        working-directory: site
+        run: pnpm test
       - name: Dist checks (G12 + G14, no allowances since P4)
         run: node site/scripts/check-dist.mjs --dist site/dist --data data
 
