@@ -27,7 +27,7 @@ site/  (Astro, static) ◄───────────┘  renders the JSON
 | `crates/mongil-render` | PNG rendering of the official lists (resvg). |
 | `site/src/types/contract` | TypeScript types generated from Rust (ts-rs). CI fails if they drift. |
 | `site/` | The Astro site. No framework islands; ≤ 6 KB gzip JS per page. |
-| `data/` | The dataset. Snapshots are immutable once committed (gate G9). |
+| `data/` | The dataset. Snapshots are append-only: the writer never overwrites one once committed. |
 
 ## Quickstart
 
@@ -53,7 +53,7 @@ node scripts/check-dist.mjs --dist dist --data ../data
 ```
 
 CI (`.github/workflows/ci.yml`) runs the same steps on every pull
-request, plus the G9 snapshot-immutability check and a preview deploy.
+request, plus a preview deploy.
 
 ## Site features worth knowing
 

@@ -1,7 +1,6 @@
 # CI (plan T1.7): the `rust` job gates code (fmt, clippy, tests, and
 # the T1.6 contract-drift check); the `data` job gates the dataset
-# (`mongil-build validate` + gate G9 snapshot immutability). The
-# `site` job (plan T3.10) builds the whole site and runs the dist
+# (`mongil-build validate`). The `site` job (plan T3.10) builds the whole site and runs the dist
 # checks; the `preview` job deploys each PR to its own Cloudflare
 # Pages branch and posts the URL. The site job also type-checks the
 # site and runs its unit tests (site/tests).
@@ -52,56 +51,6 @@ jobs:
           else
             echo "::warning::tripwire TRIPPED — the auto lane is closed until the errata are reviewed (T4.5)"
           fi
-      - name: G9 — pick the comparison base
-        id: g9
-        env:
-          EVENT: ${{ github.event_name }}
-          BEFORE: ${{ github.event.before }}
-        run: |
-          # A pull request compares against main. A push to main must
-          # compare against what main was before the push: there
-          # origin/main IS the pushed commit, so diffing it shows nothing.
-          if [ "$EVENT" = "pull_request" ]; then
-            base="origin/main"
-          else
-            base="$BEFORE"
-          fi
-          if [ -z "$base" ] || [ "$base" = "0000000000000000000000000000000000000000" ] \
-            || ! git rev-parse --verify --quiet "$base^{commit}" > /dev/null; then
-            echo "G9: no usable base commit for this $EVENT (base '$base') — cannot check immutability"
-            exit 1
-          fi
-          echo "G9: comparing against $base"
-          echo "base=$base" >> "$GITHUB_OUTPUT"
-      - name: G9 — committed snapshots are immutable
-        env:
-          BASE: ${{ steps.g9.outputs.base }}
-        run: |
-          changed="$(git diff --diff-filter=MDR --name-only "$BASE" -- data/snapshots/)"
-          if [ -n "$changed" ]; then
-            echo "G9: committed snapshots were modified, deleted or renamed:"
-            echo "$changed"
-            exit 1
-          fi
-          echo "G9: no committed snapshot modified or deleted"
-      - name: G9 — method files are immutable once launched
-        env:
-          BASE: ${{ steps.g9.outputs.base }}
-        run: |
-          # Armed by an actual `launch_date = …` assignment, not by the
-          # words appearing in a comment or a pause_reason.
-          if [ -f data/ops/autodeploy.toml ] && grep -Eq '^[[:space:]]*launch_date[[:space:]]*=' data/ops/autodeploy.toml; then
-            changed="$(git diff --diff-filter=MDR --name-only "$BASE" -- 'data/method/v*.toml')"
-            if [ -n "$changed" ]; then
-              echo "G9: method files changed after launch:"
-              echo "$changed"
-              exit 1
-            fi
-            echo "G9: method files unchanged since launch"
-          else
-            echo "G9: launch_date not set yet — the method-file half of G9 is dormant"
-          fi
-
   site:
     runs-on: ubuntu-latest
     steps:

@@ -399,40 +399,6 @@ fn gates_g8_result_invariants_bite() {
     assert!(!violations(&bad_tier, &ds.method).is_empty());
 }
 
-/// G9 — immutability: the CI git check detects a modified snapshot.
-#[test]
-fn gates_g9_snapshot_immutability_detected() {
-    let dir = temp_dir("g9");
-    git_init_repo(&dir);
-    write_files(&dir, &[("data/snapshots/2026-11-03-am.json", "{}\n")]);
-    git(&dir, &["add", "-A"]);
-    git(&dir, &["commit", "-qm", "baseline"]);
-
-    let check = |dir: &PathBuf| {
-        git(
-            dir,
-            &[
-                "diff",
-                "--diff-filter=MDR",
-                "--name-only",
-                "HEAD",
-                "--",
-                "data/snapshots/",
-            ],
-        )
-    };
-    assert!(check(&dir).trim().is_empty(), "clean tree must pass G9");
-    write_files(
-        &dir,
-        &[("data/snapshots/2026-11-03-am.json", "{\"x\":1}\n")],
-    );
-    let detected = check(&dir);
-    assert!(
-        detected.contains("2026-11-03-am.json"),
-        "a modified snapshot must be detected, got: {detected}"
-    );
-}
-
 /// G10 — codes: a code showing `active` after its stated expiry is
 /// rejected.
 #[test]

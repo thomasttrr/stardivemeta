@@ -7,8 +7,8 @@
 //! nothing and exits **3** (the sweep playbook records "no change" and
 //! moves on). "Latest" is by sweep chronology (`sweep_order_key`), not
 //! by raw id string. A snapshot id that
-//! already exists is never overwritten (gate G9 immutability is
-//! enforced by git in CI; the writer refuses on principle too).
+//! already exists is never overwritten (the writer refuses on
+//! principle; gate G9's CI git check was retired 2026-11-30).
 //!
 //! `diff --from <id> --to <id|working>` prints the change set between
 //! two snapshots, or between a snapshot and the current working data,

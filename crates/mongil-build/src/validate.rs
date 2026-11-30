@@ -16,9 +16,8 @@
 //!
 //! Deferred, and printed as notes so the gap is visible rather than
 //! silent: G5 + G13's remaining lane conditions (T4.5/T4.6), G7 + G8
-//! (`cargo test` in the CI `rust` job), G9 (git check in the CI `data`
-//! job; the method-file half applies only once `launch_date` exists,
-//! T4.6), the computed-status half of G10 (codes engine, T2.7), the
+//! (`cargo test` in the CI `rust` job), the computed-status half of
+//! G10 (codes engine, T2.7), the
 //! monotonic half of G11 (git history, CI), and G12's wiring into the
 //! site build (T3.10).
 
@@ -903,11 +902,6 @@ pub fn run(data_dir: &Path, site_dir: Option<&Path>, dist_dir: Option<&Path>) ->
 
     out.notes
         .push("G7/G8: method regression + invariants run as `cargo test` in CI".to_string());
-    out.notes.push(
-        "G9: snapshot immutability is a git check in the CI data job (method-file half applies \
-         once launch_date exists)"
-            .to_string(),
-    );
     out.notes.push(
         "G4 (full form): diffing against origin/main replaces the latest-snapshot baseline \
          once the repo has its remote (T0.3)"

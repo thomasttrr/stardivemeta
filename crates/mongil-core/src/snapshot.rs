@@ -3,7 +3,7 @@
 //! A snapshot freezes the inputs that produced a set of results **and**
 //! the results themselves (§B.3), so history pages render without
 //! re-computing and never change retroactively if the engine changes.
-//! Snapshots are append-only (gate G9): the writer in `mongil-build`
+//! Snapshots are append-only: the writer in `mongil-build`
 //! refuses to overwrite an existing id.
 //!
 //! Change detection is by `inputs_sha256`: the SHA-256 of the canonical
