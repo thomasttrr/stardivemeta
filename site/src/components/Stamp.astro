@@ -11,6 +11,14 @@ const { text, checkedAt } = Astro.props;
 
 <p class="stamp" data-checked-at={checkedAt ?? undefined}>{text}</p>
 
+{
+  checkedAt && (
+    <script>
+      import '../scripts/freshness';
+    </script>
+  )
+}
+
 <style>
   .stamp {
     color: var(--sub);

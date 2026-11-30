@@ -1,10 +1,11 @@
 # StarDiveMeta
 
-A fan consensus tier list for **MONGIL: STAR DIVE**. It combines the
-published lists (Pocket Gamer, Kaiden, GameWith JP) into one board per
-investment level and shows how much they disagree, plus a codes page
-and weekly "what moved" notes. Fan-made; not affiliated with the game
-or Netmarble.
+A clean tier list guide for **MONGIL: STAR DIVE**: one board of plain
+tiers, a short reason for every character on their own page, plus
+redeem codes and new-character dates. Underneath, a consensus engine
+combines several published lists into those tiers; the site shows the
+result, not the sources. Fan-made; not affiliated with the game or
+Netmarble.
 
 ## How it fits together
 
@@ -56,12 +57,10 @@ request, plus the G9 snapshot-immutability check and a preview deploy.
 
 ## Site features worth knowing
 
-- **Level toggle** (Low / High / Max): all three boards are static
-  HTML; `<html data-level>` and CSS pick the one shown.
-- **Evidence dialogs**: tap a character to see what each list says.
-  Without JS the chip links to `/c/<slug>/`.
-- **My roster** (`/roster/`): tap the characters you own; the boards
-  below show only those. Saved in `localStorage` (`sdm.roster`), never
+- **Tier board**: one static board; each chip links to the
+  character's page (`/c/<slug>/`) with the short reason for their tier.
+- **My roster** (`/roster/`): tap the characters you own; the board
+  below shows only those. Saved in `localStorage` (`sdm.roster`), never
   sent anywhere.
 - **Stale-data note**: if the last check is more than three days old
   when a page is viewed, a short note under the "last checked" line

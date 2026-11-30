@@ -1,5 +1,5 @@
 // My roster page (src/pages/roster.astro). Tap the characters you own;
-// the boards below then show only those, in the emitted board order,
+// the board below then shows only those, in the home board order,
 // with each tier's count recounted. The roster lives in localStorage
 // (src/lib/roster.ts) — nothing is sent anywhere, nothing is ranked.
 import { characterCount } from '../lib/count';
@@ -62,6 +62,8 @@ function init(app: HTMLElement): void {
   });
 
   render();
+  // Shown only once this script runs: without it there is no roster.
+  app.classList.add('ready');
 
   // A returning visitor sees their board first: the picker folds away
   // behind its summary ("Your characters · 12 of 29").

@@ -1,29 +1,26 @@
 ---
 // My roster (docs/V1.1-CANDIDATES.md item 7). Tap the characters you
-// own; the three level boards below then show only those. The boards
-// are the same emitted boards as the home page (same order, same
-// labels, same evidence dialogs): the page ranks nothing, it only hides
-// the characters you don't own. The roster is kept in this browser
+// own; the tier board below then shows only those. It is the same board
+// as the home page (same tiers, same order, chips link to each
+// character's page): the page ranks nothing, it only hides the
+// characters you don't own. The roster is kept in this browser
 // (localStorage sdm.roster, src/lib/roster.ts) and never leaves it.
 // Without JS there is no roster to read, so the picker and boards stay
 // hidden and the noscript line says why.
 import Base from '../layouts/Base.astro';
 import TierBoard from '../components/TierBoard.astro';
-import LevelToggle from '../components/LevelToggle.astro';
-import Legend from '../components/Legend.astro';
 import Stamp from '../components/Stamp.astro';
 import Medallion from '../components/Medallion.astro';
-import EvidenceDialogs from '../components/EvidenceDialogs.astro';
-import { LEVELS, data, meta, stampChecked } from '../lib/data';
+import { data, meta, stampChecked } from '../lib/data';
 
 const byName = [...data.characters].sort((a, b) => a.name.localeCompare(b.name, 'en'));
 const total = byName.length;
-const stamp = `Lists last checked ${stampChecked()} · v${data.method.version} · Game version ${data.game_version}`;
+const stamp = `Updated ${stampChecked()} · Game version ${data.game_version}`;
 ---
 
 <Base
   title="My Roster – MONGIL: STAR DIVE Tier List – StarDiveMeta"
-  description="Tap the MONGIL: STAR DIVE characters you own and see where each one lands on the combined tier list. Saved in your browser only."
+  description="Tap the MONGIL: STAR DIVE characters you own and see where each one lands on the tier list. Saved in your browser only."
   path="/roster/"
 >
   <header class="roster-head">
@@ -64,23 +61,13 @@ const stamp = `Lists last checked ${stampChecked()} · v${data.method.version} �
       <p class="empty mine-empty" data-panel>
         Tap the characters you own above to see them here, tier by tier.
       </p>
-      <div class="mine-board">
-        <LevelToggle />
-        {
-          LEVELS.map((lv) => (
-            <div class={`lvl lvl-${lv}`} data-roster-board>
-              <TierBoard board={data.boards[lv]} level={lv} />
-            </div>
-          ))
-        }
+      <div class="mine-board" data-roster-board>
+        <TierBoard />
       </div>
     </section>
 
-    <Legend />
     <Stamp text={stamp} checkedAt={meta.sources_checked_at} />
   </div>
-
-  <EvidenceDialogs />
 
   <script>
     import '../scripts/roster.ts';
@@ -101,7 +88,7 @@ const stamp = `Lists last checked ${stampChecked()} · v${data.method.version} �
   .roster-app {
     display: none;
   }
-  :global(html.js) .roster-app {
+  .roster-app.ready {
     display: block;
   }
 
@@ -205,7 +192,7 @@ const stamp = `Lists last checked ${stampChecked()} · v${data.method.version} �
     overflow-wrap: anywhere;
   }
 
-  /* Your tier list: the emitted boards, owned characters only. */
+  /* Your tier list: the home board, owned characters only. */
   .mine-title {
     margin: var(--space-section) 0 0;
     text-align: center;
