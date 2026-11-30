@@ -141,6 +141,7 @@ export function snapshotCharacters(
     out.set(id, {
       id,
       name: entry?.name ?? id,
+      why: null, // snapshots don't freeze the short reason
       released_on: entry?.released_on ?? null,
       is_new: false,
       results: {

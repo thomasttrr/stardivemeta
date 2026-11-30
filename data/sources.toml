@@ -10,9 +10,11 @@ name = "Pocket Gamer"
 role = "voting"
 kind = "per_mode"
 url = "https://www.pocketgamer.com/mongil-star-dive/tier-list/"
-list_date = "2026-10-05"
-# The page states "1.04.00" — the App Store build string of the
-# official 1.4 release (T2.3); mapped to the official string here.
+list_date = "2026-11-07"
+# The page states "1.04.10" (sweep 2026-11-08T0900-sweep-am; it
+# stated "1.04.00" until the 2026-11-07 republication) — the App
+# Store build string of the official 1.4 release (T2.3); mapped to
+# the official string here.
 game_version = "1.4"
 status = "current"
 criteria_caveat = "Conquest = boss, single target. Rift = dungeon, many enemies. World/Story list not used (the Summer variants aren't marked)."
@@ -38,7 +40,7 @@ name = "GameWith JP"
 role = "voting"
 kind = "overall"
 url = "https://gamewith.jp/stardive/552850"
-list_date = "2026-10-21"
+list_date = "2026-11-11"
 status = "current"
 criteria_caveat = "Rates limited 5★ at A0, permanent 5★ up to A2, 4★ at A6. Its text lists show SS, S and A only."
 
@@ -57,7 +59,7 @@ name = "gacha.gg"
 role = "check_only"
 kind = "overall"
 url = "https://www.gacha.gg/mongil-star-dive/tier-list"
-list_date = "2026-10-29"
+list_date = "2026-11-19"
 criteria_caveat = "Aggregate of 9 community lists including Kaiden and mongil.gg. Counting it would count those lists twice."
 
 [[source]]
